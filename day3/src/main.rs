@@ -1,9 +1,15 @@
-use std::cmp::min;
 use std::env;
 use std::fmt::Display;
 use std::fs::File;
 use std::io::BufReader;
 use std::io::prelude::*;
+
+#[derive(Debug, Clone)]
+struct Input {
+    points: Vec<(usize, usize)>,
+    map: Vec<Vec<bool>>,
+    height: usize,
+}
 
 #[derive(Debug, Copy, Clone)]
 struct Solution {
@@ -17,20 +23,35 @@ impl Display for Solution {
     }
 }
 
-fn parse(buf_read: impl BufRead) -> Vec<Vec<bool>> {
-    buf_read
+fn parse(buf_read: impl BufRead) -> Input {
+    let mut points = Vec::new();
+    let map = buf_read
         .lines()
-        .map(|line| {
+        .enumerate()
+        .map(|(y, line)| {
             line.unwrap()
                 .bytes()
-                .map(|c| match c {
+                .enumerate()
+                .map(|(x, c)| match c {
                     b'.' => false,
-                    b'#' => true,
+                    b'#' => {
+                        // Unfortunately this breaks the nice pure functional style but it's the best I can think of
+                        points.push((x, y));
+                        true
+                    }
                     _ => panic!(),
                 })
-                .collect()
+                .collect::<Vec<bool>>()
         })
-        .collect()
+        .collect::<Vec<_>>();
+    let height = map.len();
+    let width = map[0].len();
+    assert!(map.iter().all(|x| x.len() == width));
+    Input {
+        points,
+        map,
+        height,
+    }
 }
 
 fn main() {
@@ -42,32 +63,31 @@ fn main() {
     println!("{}", solve(arr));
 }
 
-fn solve(arr: Vec<Vec<bool>>) -> Solution {
-    let height = arr.len();
-    let width = arr[0].len();
-    assert!(arr.iter().all(|x| x.len() == width));
-
+fn solve(
+    Input {
+        points,
+        map,
+        height,
+    }: Input,
+) -> Solution {
     let mut total = 0;
     let mut total_on_grid = 0;
-
-    for y1 in 0..height {
-        for x1 in 0..width {
-            if arr[y1][x1] {
-                for side_x in 1..min(width - x1, height - y1) {
-                    for side_y in 0..min(height - y1, x1 + 1) {
-                        let x2 = x1 + side_x;
-                        let y2 = y1 + side_y;
-                        let x3 = x1 - side_y;
-                        let y3 = y1 + side_x;
-                        let x4 = x2 - side_y;
-                        let y4 = y2 + side_x;
-                        if (x4 < width) & (y4 < height) {
-                            if arr[y2][x2] & arr[y3][x3] & arr[y4][x4] {
-                                total += 1;
-                                if side_y == 0 {
-                                    total_on_grid += 1;
-                                }
-                            }
+    for p1 in 0..points.len() {
+        for p2 in 0..p1 {
+            let (x1, y1) = points[p1];
+            let (x2, y2) = points[p2];
+            let side_y = y1 - y2;
+            if (x1 > x2) & (x2 >= side_y) & (x1 >= side_y) {
+                let side_x = x1 - x2;
+                if (height - y1 > side_x) & (height - y2 > side_x) {
+                    let x3 = x1 - side_y;
+                    let y3 = y1 + side_x;
+                    let x4 = x2 - side_y;
+                    let y4 = y2 + side_x;
+                    if map[y3][x3] & map[y4][x4] {
+                        total += 1;
+                        if side_y == 0 {
+                            total_on_grid += 1;
                         }
                     }
                 }
