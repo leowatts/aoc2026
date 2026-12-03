@@ -106,39 +106,19 @@ mod test {
     #[test]
     fn test1() {
         assert_eq!(
-            solve(parse(
-                "#...# ..... ..... ..... #...# "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_1,
+            solve(parse(include_str!("test_inputs/part1_1.txt").as_bytes())).part_1,
             1
         );
         assert_eq!(
-            solve(parse(
-                ".#..# ..... ..... .#..# ..... "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_1,
+            solve(parse(include_str!("test_inputs/part1_2.txt").as_bytes())).part_1,
             1
         );
         assert_eq!(
-            solve(parse(
-                "..... ..... .##.. .##.. ..... "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_1,
+            solve(parse(include_str!("test_inputs/part1_3.txt").as_bytes())).part_1,
             1
         );
         assert_eq!(
-            solve(parse(
-                "#.### .##.# ##.## .#.#. .##.# "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_1,
+            solve(parse(include_str!("test_inputs/part1_4.txt").as_bytes())).part_1,
             1
         );
     }
@@ -146,34 +126,19 @@ mod test {
     #[test]
     fn test2() {
         assert_eq!(
-            solve(parse("#..# .##. .##. #..# ".replace(" ", "\n").as_bytes())).part_1,
+            solve(parse(include_str!("test_inputs/part1_5.txt").as_bytes())).part_1,
             2
         );
         assert_eq!(
-            solve(parse(
-                "#...# ..... ..#.# ..... #.#.# "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_1,
+            solve(parse(include_str!("test_inputs/part1_6.txt").as_bytes())).part_1,
             2
         );
         assert_eq!(
-            solve(parse(
-                "#...#.. ....... ..#...# ....... #...#.. ....... ..#...# "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_1,
+            solve(parse(include_str!("test_inputs/part1_7.txt").as_bytes())).part_1,
             2
         );
         assert_eq!(
-            solve(parse(
-                ".##.. .##.# ..... #.##. ..##. "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_1,
+            solve(parse(include_str!("test_inputs/part1_8.txt").as_bytes())).part_1,
             2
         );
     }
@@ -181,21 +146,11 @@ mod test {
     #[test]
     fn test3() {
         assert_eq!(
-            solve(parse(
-                "#.#.# ..... #.#.# ..... #.#.# "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_1,
+            solve(parse(include_str!("test_inputs/part1_9.txt").as_bytes())).part_1,
             5
         );
         assert_eq!(
-            solve(parse(
-                "##### ##### ##### ##### ##### "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_1,
+            solve(parse(include_str!("test_inputs/part1_10.txt").as_bytes())).part_1,
             30
         );
     }
@@ -203,39 +158,19 @@ mod test {
     #[test]
     fn test4() {
         assert_eq!(
-            solve(parse(
-                "#...# ..... ..... ..... #...# "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_2,
+            solve(parse(include_str!("test_inputs/part2_1.txt").as_bytes())).part_2,
             1
         );
         assert_eq!(
-            solve(parse(
-                ".#... ....# ..... #.... ...#. "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_2,
+            solve(parse(include_str!("test_inputs/part2_2.txt").as_bytes())).part_2,
             1
         );
         assert_eq!(
-            solve(parse(
-                "..#.. ..... #...# ..... ..#.. "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_2,
+            solve(parse(include_str!("test_inputs/part2_3.txt").as_bytes())).part_2,
             1
         );
         assert_eq!(
-            solve(parse(
-                "....#.. ....... #...... ....... ......# ....... ..#.... "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_2,
+            solve(parse(include_str!("test_inputs/part2_4.txt").as_bytes())).part_2,
             1
         );
     }
@@ -243,21 +178,11 @@ mod test {
     #[test]
     fn test5() {
         assert_eq!(
-            solve(parse(
-                "#..#..# ....... ....... #..#..# ....... ....... #..#..# "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_2,
+            solve(parse(include_str!("test_inputs/part2_5.txt").as_bytes())).part_2,
             6
         );
         assert_eq!(
-            solve(parse(
-                "..#.... ....#.. .#....# ...#... #....#. ..#.... ....#.. "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_2,
+            solve(parse(include_str!("test_inputs/part2_6.txt").as_bytes())).part_2,
             6
         );
     }
@@ -265,21 +190,11 @@ mod test {
     #[test]
     fn test6() {
         assert_eq!(
-            solve(parse(
-                "#.### .##.# ##.## .#.#. .##.# "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_2,
+            solve(parse(include_str!("test_inputs/part2_7.txt").as_bytes())).part_2,
             5
         );
         assert_eq!(
-            solve(parse(
-                "####### ####### ####### ####### ####### ####### ####### "
-                    .replace(" ", "\n")
-                    .as_bytes()
-            ))
-            .part_2,
+            solve(parse(include_str!("test_inputs/part2_8.txt").as_bytes())).part_2,
             196
         );
     }
