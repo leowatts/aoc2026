@@ -29,22 +29,33 @@ fn parse(buf_read: impl BufRead) -> Input {
     }
 }
 
-fn solve(input: Input) -> String {
-    let mut acc = input.seed;
-    let end = input.start + input.length - 1;
-    for i in 0.. {
-        let addition = acc[i..(i * 2 + 1)]
-            .to_owned()
-            // https://stackoverflow.com/questions/27996430/reversing-a-string-in-rust
-            .chars()
-            .rev()
-            .collect::<String>();
-        acc += &addition;
-        if acc.len() >= end {
-            return acc[(input.start - 1)..end].to_owned();
-        }
+fn reduce_index(n: usize, l0: usize) -> usize {
+    if n < l0 {
+        panic!("Cannot reduce");
     }
-    unreachable!();
+    let n_prime = n - l0;
+    let b = -1f64;
+    let c = -2f64 * n_prime as f64;
+    let r_dec = (-b + f64::sqrt(b * b - 4f64 * c)) / 2f64;
+    let r = r_dec.floor() as usize;
+    let i = n_prime - r * (r - 1) / 2;
+    assert!(i < r);
+    let new = r * 2 - 2 - i;
+    assert!(new < n);
+    new
+}
+
+fn solve(input: Input) -> String {
+    let seed_chars = input.seed.chars().collect::<Vec<_>>();
+    let mut final_password = String::new();
+    for i in (input.start - 1)..(input.start + input.length - 1) {
+        let mut n = i;
+        while n >= input.seed.len() {
+            n = reduce_index(n, input.seed.len());
+        }
+        final_password += &seed_chars[n].to_string();
+    }
+    final_password
 }
 
 fn main() {
@@ -53,8 +64,15 @@ fn main() {
     let buf_reader = BufReader::new(file);
     let input = parse(buf_reader);
     println!("{input:?}");
-    let solution = solve(input);
-    println!("{solution}")
+    let solution1 = solve(input.clone());
+    println!("{solution1}");
+    let input2 = Input {
+        seed: input.seed,
+        start: input.start + 100000000000000,
+        length: input.length,
+    };
+    let solution2 = solve(input2);
+    println!("{solution2}");
 }
 
 #[cfg(test)]
